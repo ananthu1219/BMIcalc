@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./script.js"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+  <div class="flex items-center justify-center gap-8 w-full max-w-6xl">
+  
+  <!-- Calculator Box -->
+  <div class="bg-white shadow-lg rounded-2xl p-8 max-w-md w-full">
+    <h1 class="text-2xl font-bold text-center mb-6">BMI Calculator</h1>
+
+    <!-- Form -->
+    <form id="bmiForm" class="space-y-4">
+      <div>
+        <label for="gender" class="block text-sm font-medium text-gray-700">Gender</label>
+        <select id="gender" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="age" class="block text-sm font-medium text-gray-700">Age (2+)</label>
+        <input type="number" id="age" min="2" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+      </div>
+
+      <div>
+        <label for="weight" class="block text-sm font-medium text-gray-700">Weight (kg)</label>
+        <input type="number" id="weight" step="0.1" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+      </div>
+
+      <div>
+        <label for="height" class="block text-sm font-medium text-gray-700">Height (cm)</label>
+        <input type="number" id="height" step="0.1" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+      </div>
+
+      <div class="flex space-x-4">
+        <button type="button" onclick="calculateBMI()" class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg shadow hover:bg-blue-700">Calculate</button>
+        <button type="reset" onclick="resetResult()" class="flex-1 bg-gray-200 py-2 px-4 rounded-lg shadow hover:bg-gray-300">Reset</button>
+      </div>
+    </form>
+
+    <!-- Result -->
+    <div id="resultBox" class="mt-6 p-4 bg-gray-50 border rounded-lg hidden">
+      <p class="text-lg font-semibold">Your BMI is: <span id="bmiResult"></span></p>
+      <p class="text-sm text-gray-600" id="bmiCategory"></p>
+    </div>
+
+    <p class="text-center text-sm text-gray-500 mt-4">Healthy BMI range: 18.5 – 24.9</p>
+  </div>
+
+  <!-- Meter -->
+  <div class="flex-shrink-0 relative w-[500px] h-[500px]">
+    <img src="./meter.png" alt="BMI meter" class="w-full h-full object-contain">
+
+    <img id="bmiArrow" 
+         src="https://pngfre.com/wp-content/uploads/red-arrow-26-1-1024x1024.png" 
+         class="absolute left-1/4 top-[44%] w-16 h-16 transform -translate-x-1/2 transition-all duration-500">
+  </div>
+
+</div>
+
+</body>
+</html>
